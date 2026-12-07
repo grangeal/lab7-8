@@ -37,3 +37,58 @@ function toggleTheme() {
 
 noteButton.addEventListener("click", toggleNote);
 themeButton.addEventListener("click", toggleTheme);
+// Part C: Select the menu container and the two count elements.
+const tourList = document.querySelector("#tourList");
+const count = document.querySelector("#count");
+const savedCount = document.querySelector("#savedCount");
+
+// Return the price wording required by the assignment.
+function priceLabel(price) {
+  if (price === 0) {
+    return "Free";
+  }
+
+  if (price < 5) {
+    return "Under $5";
+  }
+
+  return `$${price}`;
+}
+
+// Build the HTML for one responsive menu card.
+function cardHTML(item) {
+  return `
+    <div class="col-12 md:col-6 lg:col-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">${item.title}</h2>
+          <p>${item.category}</p>
+          <p>${priceLabel(item.price)}</p>
+          <button
+            type="button"
+            class="btn-solid theme-primary save-btn"
+            data-id="${item.id}"
+            aria-pressed="false"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Update the visible saved total and the screen-reader status message.
+function updateCounts() {
+  const savedButtons = tourList.querySelectorAll(
+    '.save-btn[aria-pressed="true"]'
+  );
+
+  savedCount.textContent = savedButtons.length;
+  count.textContent =
+    `${items.length} menu items. ${savedButtons.length} saved.`;
+}
+
+// Generate the menu directly from the data array.
+tourList.innerHTML = items.map(cardHTML).join("");
+updateCounts();
