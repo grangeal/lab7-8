@@ -92,3 +92,26 @@ function updateCounts() {
 // Generate the menu directly from the data array.
 tourList.innerHTML = items.map(cardHTML).join("");
 updateCounts();
+// Handle Save button clicks through one listener on the menu container.
+function toggleSavedItem(event) {
+  const saveButton = event.target.closest(".save-btn");
+
+  if (!saveButton) {
+    return;
+  }
+
+  const card = saveButton.closest(".card");
+  const isSaved = card.classList.toggle("is-saved");
+
+  if (isSaved) {
+    saveButton.textContent = "Saved";
+    saveButton.setAttribute("aria-pressed", "true");
+  } else {
+    saveButton.textContent = "Save";
+    saveButton.setAttribute("aria-pressed", "false");
+  }
+
+  updateCounts();
+}
+
+tourList.addEventListener("click", toggleSavedItem);
