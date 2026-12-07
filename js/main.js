@@ -1,21 +1,39 @@
-// Lab 7 &8: Campus Cafe page (index.html). Test after each step.
-// If you use an AI tool, describe how you used it in a comment here.
+// Part B: Select the page elements used by the controls.
+const pageTitle = document.querySelector("#pageTitle");
+const note = document.querySelector("#note");
+const noteButton = document.querySelector("#noteBtn");
+const themeButton = document.querySelector("#themeBtn");
+const htmlElement = document.documentElement;
 
-// PART B: CHANGE THE PAGE
-// - Set the h1 (#pageTitle) text to a title of your choice.
-// - Hide note button (#noteBtn): toggle the class d-none on #note,
-//   change the button text between "Hide note" and "Show note",
-//   and update aria-expanded.
-// - Dark mode button (#themeBtn): switch data-bs-theme on <html>
-//   between "light" and "dark", change its text, and update aria-pressed.
+pageTitle.textContent = "Alrick's Campus Cafe";
 
-// PART C: CARDS FROM THE ARRAY
-// - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
-// - cardHTML(item): returns the HTML for one card
-//   (col-12 md:col-6 lg:col-4, card h-100, card-body).
-//   It shows title, category, priceLabel(price) and a Save button with
-//   class "save-btn", a data-id, and aria-pressed="false".
-// - Draw the cards into #tourList with map and join.
-// - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
-//   #savedCount always shows how many items are saved.
+// Toggle the welcome note and update the button's text and accessibility state.
+function toggleNote() {
+  const isHidden = note.classList.toggle("d-none");
 
+  if (isHidden) {
+    noteButton.textContent = "Show note";
+    noteButton.setAttribute("aria-expanded", "false");
+  } else {
+    noteButton.textContent = "Hide note";
+    noteButton.setAttribute("aria-expanded", "true");
+  }
+}
+
+// Switch the page theme and update the theme button's text and pressed state.
+function toggleTheme() {
+  const currentTheme = htmlElement.getAttribute("data-bs-theme");
+
+  if (currentTheme === "light") {
+    htmlElement.setAttribute("data-bs-theme", "dark");
+    themeButton.textContent = "Light mode";
+    themeButton.setAttribute("aria-pressed", "true");
+  } else {
+    htmlElement.setAttribute("data-bs-theme", "light");
+    themeButton.textContent = "Dark mode";
+    themeButton.setAttribute("aria-pressed", "false");
+  }
+}
+
+noteButton.addEventListener("click", toggleNote);
+themeButton.addEventListener("click", toggleTheme);
